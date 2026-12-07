@@ -1,0 +1,39 @@
+# VEXORA Personal Environment Reference (.nev-personal)
+# Values configured for active AI Studio / Local Preview runtime
+
+# Active Default Variables (set in .env.example)
+PORT=3000
+DISABLE_HMR=true
+
+# Runtime & CORS Reference Values
+API_ONLY=false
+FRONTEND_PORT=5173
+CORS_ORIGIN=http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173,https://ais-dev-24pi7xkrdadm2eqz3eosgu-33159339255.asia-southeast1.run.app,https://ais-pre-24pi7xkrdadm2eqz3eosgu-33159339255.asia-southeast1.run.app
+VITE_API_BASE_URL=
+VITE_PROXY_TARGET=http://127.0.0.1:3000
+
+# Universal HLS Service Defaults
+HLS_CACHE_TTL_HOURS=6
+HLS_MAX_CONCURRENT_JOBS=2
+HLS_ALLOW_PRIVATE_NETWORKS=false
+HLS_CACHE_DIR=backend/.hls-cache
+HLS_ALLOWED_HOSTS=
+HLS_ALLOWED_INTERNAL_CIDRS=
+HLS_SOURCE_CREDENTIALS_JSON=
+
+# Optional Production Overrides (fill only if connecting external PostgreSQL, Stripe, or SMTP)
+# SESSION_SECRET=change-this-to-a-long-random-string
+# DATABASE_URL=
+# SQL_HOST=
+# SQL_PORT=5432
+# SQL_DB_NAME=
+# SQL_USER=
+# SQL_PASSWORD=
+# SQL_ADMIN_USER=
+# SQL_ADMIN_PASSWORD=
+# STRIPE_SECRET_KEY=
+# SMTP_HOST=
+# SMTP_PORT=587
+# SMTP_USER=
+# SMTP_PASS=
+# SMTP_FROM=noreply@vexora.tv

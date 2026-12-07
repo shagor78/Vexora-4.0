@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEXORA — Admin Portal</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0d0e14] text-white font-sans antialiased min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-x-hidden selection:bg-pink-500/30 selection:text-pink-200">
+
+    <!-- Subtle Ambient Background Glow -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden flex items-center justify-center">
+        <div class="w-[460px] h-[460px] bg-purple-600/10 rounded-full blur-[125px] -translate-x-24 -translate-y-20"></div>
+        <div class="w-[420px] h-[420px] bg-pink-600/10 rounded-full blur-[125px] translate-x-24 translate-y-20"></div>
+    </div>
+
+    <!-- Floating Toast Notification Banner -->
+    <div id="toastBanner" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 ease-out pointer-events-none">
+        <div class="bg-[#1b1e2b] border border-[#2d3146] text-gray-100 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+            <span id="toastIcon" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span id="toastMessage">Admin session verified</span>
+        </div>
+    </div>
+
+    <!-- Centered Admin Login Card -->
+    <main class="w-full max-w-md bg-[#161822]/95 backdrop-blur-xl border border-[#242838] rounded-2xl p-7 sm:p-9 shadow-2xl relative z-10">
+        
+        <!-- Header: Brand Wordmark, Shield Badge & Minimal Heading -->
+        <header class="mb-7 text-center">
+            <div class="inline-flex items-center justify-center gap-2 mb-3">
+                <span class="text-xs font-bold tracking-[0.28em] uppercase bg-gradient-to-r from-[#a855f7] via-[#ec4899] to-[#f43f8e] bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(236,72,153,0.35)]">
+                    VEXORA
+                </span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-pink-500/10 text-pink-400 border border-pink-500/20">
+                    <!-- Minimal Shield Lock SVG Icon -->
+                    <svg class="w-3 h-3 text-pink-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <rect x="9" y="10" width="6" height="5" rx="1"/>
+                        <path d="M10 10V8a2 2 0 1 1 4 0v2"/>
+                    </svg>
+                    Admin
+                </span>
+            </div>
+            <h1 class="text-2xl font-semibold tracking-tight text-white">
+                Admin Portal
+            </h1>
+        </header>
+
+        <!-- Admin Sign In Form -->
+        <form id="adminLoginForm" class="space-y-4" novalidate>
+            
+            <!-- Admin Email or Username -->
+            <div class="space-y-1.5">
+                <label for="adminIdentifier" class="block text-[13px] font-medium text-gray-300">
+                    Admin Email or Username
+                </label>
+                <input 
+                    type="text" 
+                    id="adminIdentifier" 
+                    autocomplete="username"
+                    placeholder="Admin email or username" 
+                    class="w-full bg-[#101118] text-white placeholder-[#52576e] text-[14px] px-4 py-3 rounded-xl border border-[#242838] outline-none transition-all duration-200 focus:border-pink-500/80 focus:ring-2 focus:ring-pink-500/20 hover:border-[#34394f]"
+                    required
+                >
+                <p id="adminIdentifierError" class="hidden text-xs text-rose-400">Required</p>
+            </div>
+
+            <!-- Password -->
+            <div class="space-y-1.5">
+                <label for="adminPassword" class="block text-[13px] font-medium text-gray-300">
+                    Password
+                </label>
+                <div class="relative">
+                    <input 
+                        type="password" 
+                        id="adminPassword" 
+                        autocomplete="current-password"
+                        placeholder="••••••••" 
+                        class="w-full bg-[#101118] text-white placeholder-[#52576e] text-[14px] pl-4 pr-11 py-3 rounded-xl border border-[#242838] outline-none transition-all duration-200 focus:border-pink-500/80 focus:ring-2 focus:ring-pink-500/20 hover:border-[#34394f] tracking-wider"
+                        required
+                    >
+                    <button 
+                        type="button" 
+                        id="togglePasswordBtn"
+                        aria-label="Toggle password visibility"
+                        class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#646a82] hover:text-gray-300 transition-colors focus:outline-none cursor-pointer"
+                    >
+                        <svg id="eyeOpenIcon" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                        <svg id="eyeClosedIcon" class="h-4 w-4 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                        </svg>
+                    </button>
+                </div>
+                <p id="adminPasswordError" class="hidden text-xs text-rose-400">Required</p>
+            </div>
+
+            <!-- Primary Gradient Pill Button -->
+            <div class="pt-3">
+                <button 
+                    type="submit" 
+                    id="submitBtn"
+                    class="w-full py-3 px-6 rounded-full font-semibold text-[14px] text-white bg-gradient-to-r from-[#9333ea] via-[#c026d3] to-[#f43f8e] hover:brightness-110 active:scale-[0.99] transition-all duration-200 shadow-[0_6px_22px_-4px_rgba(217,70,239,0.45)] flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span id="submitBtnText">Access Dashboard</span>
+                    <svg id="submitSpinner" class="hidden animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+            </div>
+        </form>
+
+        <!-- Subtle Back Link -->
+        <footer class="mt-7 pt-5 border-t border-[#242838]/70 text-center">
+            <a 
+                href="vexora-login.html" 
+                id="backToVexoraLink"
+                class="inline-flex items-center justify-center gap-1.5 text-[13px] font-medium text-[#888ea3] hover:text-white transition-colors"
+            >
+                <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                <span>Back to VEXORA</span>
+            </a>
+        </footer>
+
+    </main>
+
+    <!-- Interactive Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const adminLoginForm = document.getElementById('adminLoginForm');
+            const adminIdentifier = document.getElementById('adminIdentifier');
+            const adminPassword = document.getElementById('adminPassword');
+            const adminIdentifierError = document.getElementById('adminIdentifierError');
+            const adminPasswordError = document.getElementById('adminPasswordError');
+
+            const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+            const eyeOpenIcon = document.getElementById('eyeOpenIcon');
+            const eyeClosedIcon = document.getElementById('eyeClosedIcon');
+
+            const submitBtn = document.getElementById('submitBtn');
+            const submitBtnText = document.getElementById('submitBtnText');
+            const submitSpinner = document.getElementById('submitSpinner');
+
+            const toastBanner = document.getElementById('toastBanner');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            let toastTimeout;
+
+            /**
+             * Displays a clean floating notification banner
+             */
+            function showToast(message, type = 'success') {
+                clearTimeout(toastTimeout);
+                toastMessage.textContent = message;
+
+                if (type === 'error') {
+                    toastIcon.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+                } else {
+                    toastIcon.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+                }
+
+                toastBanner.classList.remove('-translate-y-24', 'opacity-0');
+                toastBanner.classList.add('translate-y-0', 'opacity-100');
+
+                toastTimeout = setTimeout(() => {
+                    toastBanner.classList.remove('translate-y-0', 'opacity-100');
+                    toastBanner.classList.add('-translate-y-24', 'opacity-0');
+                }, 3000);
+            }
+
+            /**
+             * Show/Hide Password Toggle
+             */
+            togglePasswordBtn.addEventListener('click', () => {
+                const isPassword = adminPassword.type === 'password';
+                adminPassword.type = isPassword ? 'text' : 'password';
+                eyeOpenIcon.classList.toggle('hidden', isPassword);
+                eyeClosedIcon.classList.toggle('hidden', !isPassword);
+
+                if (isPassword) {
+                    adminPassword.classList.remove('tracking-wider');
+                } else {
+                    adminPassword.classList.add('tracking-wider');
+                }
+            });
+
+            /**
+             * Clear inline errors while typing
+             */
+            adminIdentifier.addEventListener('input', () => {
+                adminIdentifierError.classList.add('hidden');
+                adminIdentifier.classList.remove('border-rose-500/80');
+            });
+
+            adminPassword.addEventListener('input', () => {
+                adminPasswordError.classList.add('hidden');
+                adminPassword.classList.remove('border-rose-500/80');
+            });
+
+            /**
+             * Admin Form Submission (Accepts any non-empty password)
+             */
+            adminLoginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                if (!adminIdentifier.value.trim()) {
+                    adminIdentifierError.classList.remove('hidden');
+                    adminIdentifier.classList.add('border-rose-500/80');
+                    isValid = false;
+                }
+
+                if (!adminPassword.value) {
+                    adminPasswordError.classList.remove('hidden');
+                    adminPassword.classList.add('border-rose-500/80');
+                    isValid = false;
+                }
+
+                if (!isValid) return;
+
+                submitBtn.disabled = true;
+                submitBtnText.textContent = 'Verifying...';
+                submitSpinner.classList.remove('hidden');
+
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtnText.textContent = 'Access Dashboard';
+                    submitSpinner.classList.add('hidden');
+                    showToast('Admin authenticated. Redirecting to dashboard...', 'success');
+                }, 900);
+            });
+        });
+    </script>
+</body>
+</html>

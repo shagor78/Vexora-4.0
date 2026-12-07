@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In to VEXORA</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        vexora: {
+                            bg: '#0b0c12',
+                            card: '#13151f',
+                            input: '#0d0e15',
+                            border: '#232636',
+                            pink: '#f43f8e',
+                            purple: '#9333ea'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0b0c12] text-white font-sans antialiased min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-x-hidden selection:bg-pink-500/30 selection:text-pink-200">
+
+    <!-- Subtle Ambient Background Glow -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden flex items-center justify-center">
+        <div class="w-[460px] h-[460px] bg-purple-600/10 rounded-full blur-[120px] -translate-x-20 -translate-y-20"></div>
+        <div class="w-[420px] h-[420px] bg-pink-600/10 rounded-full blur-[120px] translate-x-20 translate-y-20"></div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 ease-out pointer-events-none">
+        <div class="bg-[#191b28] border border-[#2c3044] text-gray-100 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+            <span id="toastIcon" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span id="toastMessage">Welcome back!</span>
+        </div>
+    </div>
+
+    <!-- Main Auth Card -->
+    <main class="w-full max-w-[410px] bg-[#13151f]/95 backdrop-blur-xl border border-[#232636] rounded-[24px] p-7 sm:p-9 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8)] relative z-10 transition-all duration-300">
+        
+        <!-- Clean Brand Wordmark & Proportional Heading -->
+        <header class="mb-7 text-center">
+            <div class="inline-flex items-center justify-center mb-3">
+                <span class="text-xs font-bold tracking-[0.28em] uppercase bg-gradient-to-r from-[#a855f7] via-[#ec4899] to-[#f43f8e] bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(236,72,153,0.35)]">
+                    VEXORA
+                </span>
+            </div>
+            <h1 id="authHeading" class="text-2xl font-semibold tracking-tight text-white transition-all duration-200">
+                Welcome back
+            </h1>
+        </header>
+
+        <!-- ==================== SIGN IN VIEW ==================== -->
+        <div id="signInView" class="transition-all duration-200">
+            <form id="loginForm" class="space-y-4" novalidate>
+                
+                <!-- Email or Phone Number -->
+                <div class="space-y-1.5">
+                    <label for="loginIdentifier" class="block text-[13px] font-medium text-gray-300">
+                        Email or Phone Number
+                    </label>
+                    <input 
+                        type="text" 
+                        id="loginIdentifier" 
+                        autocomplete="username"
+                        placeholder="Email or phone number" 
+                        class="w-full bg-[#0d0e15] text-white placeholder-[#50556b] text-[14px] px-4 py-3 rounded-xl border border-[#232636] outline-none transition-all duration-200 focus:border-pink-500/80 focus:ring-2 focus:ring-pink-500/20 hover:border-[#32364c]"
+                        required
+                    >
+                    <p id="loginIdentifierError" class="hidden text-xs text-rose-400">Required</p>
+                </div>
+
+                <!-- Password -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label for="loginPassword" class="block text-[13px] font-medium text-gray-300">
+                            Password
+                        </label>
+                        <button 
+                            type="button" 
+                            id="forgotPasswordBtn"
+                            class="text-[12px] font-medium text-[#f43f8e] hover:text-pink-400 transition-colors focus:outline-none"
+                        >
+                            Forgot password?
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="loginPassword" 
+                            autocomplete="current-password"
+                            placeholder="••••••••" 
+                            class="w-full bg-[#0d0e15] text-white placeholder-[#50556b] text-[14px] pl-4 pr-11 py-3 rounded-xl border border-[#232636] outline-none transition-all duration-200 focus:border-pink-500/80 focus:ring-2 focus:ring-pink-500/20 hover:border-[#32364c] tracking-wider"
+                            required
+                        >
+                        <button 
+                            type="button" 
+                            data-toggle-target="loginPassword"
+                            aria-label="Toggle password visibility"
+                            class="password-toggle absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#646a82] hover:text-gray-300 transition-colors focus:outline-none"
+                        >
+                            <svg class="eye-open h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                            <svg class="eye-closed h-4 w-4 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="loginPasswordError" class="hidden text-xs text-rose-400">Required</p>
+                </div>
+
+                <!-- Primary Sign In Pill Button -->
+                <div class="pt-2">
+                    <button 
+                        type="submit" 
+                        id="loginSubmitBtn"
+                        class="w-full py-3 px-6 rounded-full font-semibold text-[14px] text-white bg-gradient-to-r from-[#9333ea] via-[#c026d3] to-[#f43f8e] hover:brightness-110 active:scale-[0.99] transition-all duration-200 shadow-[0_6px_22px_-4px_rgba(217,70,239,0.45)] flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span id="loginBtnText">Sign In</span>
+                        <svg id="loginSpinner" class="hidden animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Divider -->
+            <div class="relative my-5 flex items-center">
+                <div class="flex-grow border-t border-[#232636]"></div>
+                <span class="flex-shrink mx-3.5 text-xs text-[#737991]">or</span>
+                <div class="flex-grow border-t border-[#232636]"></div>
+            </div>
+
+            <!-- Google Button -->
+            <button 
+                type="button" 
+                class="google-auth-btn w-full py-3 px-6 rounded-full bg-[#1a1d2a] hover:bg-[#222636] active:scale-[0.99] border border-[#2a2e40] text-white font-medium text-[14px] transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                <span>Continue with Google</span>
+            </button>
+
+            <!-- Switch to Create Account -->
+            <footer class="mt-6 text-center">
+                <p class="text-[13px] text-[#888ea3]">
+                    Don't have an account? 
+                    <button type="button" id="showSignUpBtn" class="font-semibold text-[#f43f8e] hover:text-pink-400 transition-colors ml-1 cursor-pointer focus:outline-none">
+                        Create Account
+                    </button>
+                </p>
+            </footer>
+        </div>
+
+        <!-- ==================== CREATE ACCOUNT VIEW ==================== -->
+        <div id="signUpView" class="hidden transition-all duration-200">
+            <form id="signupForm" class="space-y-4" novalidate>
+                
+                <!-- Full Name -->
+                <div class="space-y-1.5">
+                    <label for="signupName" class="block text-[13px] font-medium text-gray-300">
+                        Full Name
+                    </label>
+                    <input 
+                        type="text" 
+                        id="signupName" 
+                        autocomplete="name"
+                        placeholder="Your name" 
+                        class="w-full bg-[#0d0e15] text-white placeholder-[#50556b] text-[14px] px-4 py-3 rounded-xl border border-[#232636] outline-none transition-all duration-200 focus:border-pink-500/80 focus:ring-2 focus:ring-pink-500/20 hover:border-[#32364c]"
+                        required
+                    >
+                    <p id="signupNameError" class="hidden text-xs text-rose-400">Required</p>
+                </div>
+
+                <!-- Email or Phone Number -->
+                <div class="space-y-1.5">
+                    <label for="signupIdentifier" class="block text-[13px] font-medium text-gray-300">
+                        Email or Phone Number
+                    </label>
+                    <input 
+                        type="text" 
+                        id="signupIdentifier" 
+                        autocomplete="username"
+                        placeholder="Email or phone number" 
+                        class="w-full bg-[#0d0e15] text-white placeholder-[#50556b] text-[14px] px-4 py-3 rounded-xl border border-[#232636] outline-none transition-all duration-200 focus:border-pink-500/80 focus:ring-2 focus:ring-pink-500/20 hover:border-[#32364c]"
+                        required
+                    >
+                    <p id="signupIdentifierError" class="hidden text-xs text-rose-400">Required</p>
+                </div>
+
+                <!-- Password (Any password allowed: easy or hard) -->
+                <div class="space-y-1.5">
+                    <label for="signupPassword" class="block text-[13px] font-medium text-gray-300">
+                        Password
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="signupPassword" 
+                            autocomplete="new-password"
+                            placeholder="Create password" 
+                            class="w-full bg-[#0d0e15] text-white placeholder-[#50556b] text-[14px] pl-4 pr-11 py-3 rounded-xl border border-[#232636] outline-none transition-all duration-200 focus:border-pink-500/80 focus:ring-2 focus:ring-pink-500/20 hover:border-[#32364c] tracking-wider"
+                            required
+                        >
+                        <button 
+                            type="button" 
+                            data-toggle-target="signupPassword"
+                            aria-label="Toggle password visibility"
+                            class="password-toggle absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#646a82] hover:text-gray-300 transition-colors focus:outline-none"
+                        >
+                            <svg class="eye-open h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                            <svg class="eye-closed h-4 w-4 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="signupPasswordError" class="hidden text-xs text-rose-400">Required</p>
+                </div>
+
+                <!-- Primary Create Account Pill Button -->
+                <div class="pt-2">
+                    <button 
+                        type="submit" 
+                        id="signupSubmitBtn"
+                        class="w-full py-3 px-6 rounded-full font-semibold text-[14px] text-white bg-gradient-to-r from-[#9333ea] via-[#c026d3] to-[#f43f8e] hover:brightness-110 active:scale-[0.99] transition-all duration-200 shadow-[0_6px_22px_-4px_rgba(217,70,239,0.45)] flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span id="signupBtnText">Create Account</span>
+                        <svg id="signupSpinner" class="hidden animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Divider -->
+            <div class="relative my-5 flex items-center">
+                <div class="flex-grow border-t border-[#232636]"></div>
+                <span class="flex-shrink mx-3.5 text-xs text-[#737991]">or</span>
+                <div class="flex-grow border-t border-[#232636]"></div>
+            </div>
+
+            <!-- Google Button -->
+            <button 
+                type="button" 
+                class="google-auth-btn w-full py-3 px-6 rounded-full bg-[#1a1d2a] hover:bg-[#222636] active:scale-[0.99] border border-[#2a2e40] text-white font-medium text-[14px] transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                <span>Continue with Google</span>
+            </button>
+
+            <!-- Switch back to Sign In -->
+            <footer class="mt-6 text-center">
+                <p class="text-[13px] text-[#888ea3]">
+                    Already have an account? 
+                    <button type="button" id="showSignInBtn" class="font-semibold text-[#f43f8e] hover:text-pink-400 transition-colors ml-1 cursor-pointer focus:outline-none">
+                        Sign In
+                    </button>
+                </p>
+            </footer>
+        </div>
+
+    </main>
+
+    <!-- Interactive UI Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const authHeading = document.getElementById('authHeading');
+            const signInView = document.getElementById('signInView');
+            const signUpView = document.getElementById('signUpView');
+            const showSignUpBtn = document.getElementById('showSignUpBtn');
+            const showSignInBtn = document.getElementById('showSignInBtn');
+
+            const loginForm = document.getElementById('loginForm');
+            const loginIdentifier = document.getElementById('loginIdentifier');
+            const loginPassword = document.getElementById('loginPassword');
+            const loginIdentifierError = document.getElementById('loginIdentifierError');
+            const loginPasswordError = document.getElementById('loginPasswordError');
+            const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+            const loginBtnText = document.getElementById('loginBtnText');
+            const loginSpinner = document.getElementById('loginSpinner');
+
+            const signupForm = document.getElementById('signupForm');
+            const signupName = document.getElementById('signupName');
+            const signupIdentifier = document.getElementById('signupIdentifier');
+            const signupPassword = document.getElementById('signupPassword');
+            const signupNameError = document.getElementById('signupNameError');
+            const signupIdentifierError = document.getElementById('signupIdentifierError');
+            const signupPasswordError = document.getElementById('signupPasswordError');
+            const signupSubmitBtn = document.getElementById('signupSubmitBtn');
+            const signupBtnText = document.getElementById('signupBtnText');
+            const signupSpinner = document.getElementById('signupSpinner');
+
+            const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+            const googleButtons = document.querySelectorAll('.google-auth-btn');
+            const passwordToggles = document.querySelectorAll('.password-toggle');
+
+            const toastBanner = document.getElementById('toastBanner');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            let toastTimeout;
+
+            /**
+             * Displays a sleek floating notification banner
+             */
+            function showToast(message, type = 'success') {
+                clearTimeout(toastTimeout);
+                toastMessage.textContent = message;
+
+                if (type === 'error') {
+                    toastIcon.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+                } else if (type === 'info') {
+                    toastIcon.className = 'w-2.5 h-2.5 rounded-full bg-pink-500';
+                } else {
+                    toastIcon.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+                }
+
+                toastBanner.classList.remove('-translate-y-24', 'opacity-0');
+                toastBanner.classList.add('translate-y-0', 'opacity-100');
+
+                toastTimeout = setTimeout(() => {
+                    toastBanner.classList.remove('translate-y-0', 'opacity-100');
+                    toastBanner.classList.add('-translate-y-24', 'opacity-0');
+                }, 3000);
+            }
+
+            /**
+             * Switch between Sign In and Create Account Views
+             */
+            function switchView(target) {
+                if (target === 'signup') {
+                    signInView.classList.add('hidden');
+                    signUpView.classList.remove('hidden');
+                    authHeading.textContent = 'Create Account';
+                } else {
+                    signUpView.classList.add('hidden');
+                    signInView.classList.remove('hidden');
+                    authHeading.textContent = 'Welcome back';
+                }
+            }
+
+            showSignUpBtn.addEventListener('click', () => switchView('signup'));
+            showSignInBtn.addEventListener('click', () => switchView('signin'));
+
+            /**
+             * Password Visibility Toggle for all password inputs
+             */
+            passwordToggles.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-toggle-target');
+                    const input = document.getElementById(targetId);
+                    const eyeOpen = btn.querySelector('.eye-open');
+                    const eyeClosed = btn.querySelector('.eye-closed');
+
+                    const isPassword = input.type === 'password';
+                    input.type = isPassword ? 'text' : 'password';
+                    eyeOpen.classList.toggle('hidden', isPassword);
+                    eyeClosed.classList.toggle('hidden', !isPassword);
+
+                    if (isPassword) {
+                        input.classList.remove('tracking-wider');
+                    } else {
+                        input.classList.add('tracking-wider');
+                    }
+                });
+            });
+
+            /**
+             * Clear inline error states on typing
+             */
+            function bindClearError(input, errorEl) {
+                input.addEventListener('input', () => {
+                    errorEl.classList.add('hidden');
+                    input.classList.remove('border-rose-500/80');
+                });
+            }
+
+            bindClearError(loginIdentifier, loginIdentifierError);
+            bindClearError(loginPassword, loginPasswordError);
+            bindClearError(signupName, signupNameError);
+            bindClearError(signupIdentifier, signupIdentifierError);
+            bindClearError(signupPassword, signupPasswordError);
+
+            /**
+             * Sign In Form Submit (Accepts any non-empty password)
+             */
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                if (!loginIdentifier.value.trim()) {
+                    loginIdentifierError.classList.remove('hidden');
+                    loginIdentifier.classList.add('border-rose-500/80');
+                    isValid = false;
+                }
+
+                if (!loginPassword.value) {
+                    loginPasswordError.classList.remove('hidden');
+                    loginPassword.classList.add('border-rose-500/80');
+                    isValid = false;
+                }
+
+                if (!isValid) return;
+
+                loginSubmitBtn.disabled = true;
+                loginBtnText.textContent = 'Signing In...';
+                loginSpinner.classList.remove('hidden');
+
+                setTimeout(() => {
+                    loginSubmitBtn.disabled = false;
+                    loginBtnText.textContent = 'Sign In';
+                    loginSpinner.classList.add('hidden');
+                    showToast('Signed in to VEXORA', 'success');
+                }, 900);
+            });
+
+            /**
+             * Create Account Form Submit (Only Name, Phone/Email, and ANY Password)
+             */
+            signupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                if (!signupName.value.trim()) {
+                    signupNameError.classList.remove('hidden');
+                    signupName.classList.add('border-rose-500/80');
+                    isValid = false;
+                }
+
+                if (!signupIdentifier.value.trim()) {
+                    signupIdentifierError.classList.remove('hidden');
+                    signupIdentifier.classList.add('border-rose-500/80');
+                    isValid = false;
+                }
+
+                // Accepts any password (easy or hard) as long as it's not empty
+                if (!signupPassword.value) {
+                    signupPasswordError.classList.remove('hidden');
+                    signupPassword.classList.add('border-rose-500/80');
+                    isValid = false;
+                }
+
+                if (!isValid) return;
+
+                const firstName = signupName.value.trim().split(' ')[0];
+                signupSubmitBtn.disabled = true;
+                signupBtnText.textContent = 'Creating...';
+                signupSpinner.classList.remove('hidden');
+
+                setTimeout(() => {
+                    signupSubmitBtn.disabled = false;
+                    signupBtnText.textContent = 'Create Account';
+                    signupSpinner.classList.add('hidden');
+                    showToast(`Account created! Welcome, ${firstName}`, 'success');
+                }, 900);
+            });
+
+            /**
+             * Secondary Actions
+             */
+            googleButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    showToast('Continuing with Google...', 'info');
+                });
+            });
+
+            forgotPasswordBtn.addEventListener('click', () => {
+                showToast('Password reset link sent.', 'info');
+            });
+        });
+    </script>
+</body>
+</html>

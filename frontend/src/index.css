@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #0A0A0D;
+    color: #F4F6FA;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tv-focusable:focus-visible {
+  outline: 2px solid #EC4899;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(236, 72, 153, 0.22);
+}
+
+html[data-tv-mode="true"] {
+  overflow-x: hidden;
+}
+
+html[data-tv-mode="true"] body {
+  overflow-x: hidden;
+}
+
+html[data-tv-mode="true"] a:focus,
+html[data-tv-mode="true"] button:focus,
+html[data-tv-mode="true"] input:focus,
+html[data-tv-mode="true"] select:focus,
+html[data-tv-mode="true"] textarea:focus,
+html[data-tv-mode="true"] [tabindex]:focus {
+  outline: 2px solid #EC4899;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(236, 72, 153, 0.28);
+}
+
+html[data-native-video-active="true"],
+html[data-native-video-active="true"] body,
+html[data-native-video-active="true"] #root,
+html[data-native-video-active="true"] [data-native-transparent="true"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html[data-native-video-active="true"] .native-video-surface-slot {
+  opacity: 0 !important;
+  background: transparent !important;
+}
+
+.no-scrollbar,
+.rail-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar,
+.rail-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (max-width: 1279px) {
+  .android-mobile-bg {
+    background:
+      radial-gradient(ellipse 95% 320px at 50% 0%, rgba(124, 58, 237, 0.24), transparent 72%),
+      #06050B;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #141720 25%, #1E2230 50%, #141720 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale3d(1, 1, 1) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale3d(1.075, 1.075, 1) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 14s ease-in-out infinite alternate;
+  transform-origin: center center;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Admin Workspace Light Mode adaptation (ensures legacy & new admin modules look crisp in Ayna Light Mode) */
+.admin-theme-light {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.admin-theme-light .bg-\[\#10141E\],
+.admin-theme-light .bg-\[\#0B0E16\],
+.admin-theme-light .bg-\[\#0A0D14\] {
+  background-color: #ffffff !important;
+}
+
+.admin-theme-light .bg-\[\#141925\] {
+  background-color: #f1f5f9 !important;
+}
+
+.admin-theme-light .border-white\/10,
+.admin-theme-light .border-white\/15,
+.admin-theme-light .border-white\/5,
+.admin-theme-light .divide-white\/5 > :not(:last-child) {
+  border-color: #e2e8f0 !important;
+}
+
+.admin-theme-light .text-white {
+  color: #0f172a !important;
+}
+
+.admin-theme-light .bg-red-600,
+.admin-theme-light .bg-red-600 *,
+.admin-theme-light .bg-emerald-600,
+.admin-theme-light .bg-emerald-600 *,
+.admin-theme-light .bg-slate-900,
+.admin-theme-light .bg-slate-900 * {
+  color: #ffffff !important;
+}
+
+.admin-theme-light .text-slate-300,
+.admin-theme-light .text-slate-200 {
+  color: #334155 !important;
+}
+
+.admin-theme-light .text-slate-400,
+.admin-theme-light .text-slate-500 {
+  color: #64748b !important;
+}
+
+.admin-theme-light input,
+.admin-theme-light select,
+.admin-theme-light textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+.admin-theme-light select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.admin-theme-light input::placeholder,
+.admin-theme-light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.admin-theme-light thead {
+  background-color: #f8fafc;
+}
+
+.admin-theme-light .bg-amber-500 {
+  color: #0f172a !important;
+}
+
+.admin-theme-light .bg-white\/5,
+.admin-theme-light .bg-white\/10 {
+  background-color: #f1f5f9 !important;
+}
+
+.admin-theme-light .hover\:bg-white\/5:hover,
+.admin-theme-light .hover\:bg-white\/10:hover {
+  background-color: #e2e8f0 !important;
+}
+
+.admin-theme-light .text-amber-300,
+.admin-theme-light .text-amber-400 {
+  color: #b45309 !important;
+}
+
+.admin-theme-light .text-emerald-300,
+.admin-theme-light .text-emerald-400 {
+  color: #047857 !important;
+}
+
+.admin-theme-light .text-red-200,
+.admin-theme-light .text-red-300,
+.admin-theme-light .text-red-400 {
+  color: #b91c1c !important;
+}
+
+.admin-theme-light .skeleton-shimmer {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+}

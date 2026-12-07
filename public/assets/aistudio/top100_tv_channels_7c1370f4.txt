@@ -1,0 +1,237 @@
+TOP TV CHANNELS (News feeds cleaned from previous Top 100 selection)
+Priority: Sports (kept multiple important feeds), Movies, News. News: one English/national feed per channel; regional duplicates removed.
+News cleanup: CBS News National only; NBC News Now only; regional CBS/NBC feeds and BBC 2 Northern Ireland removed.
+
+=== SPORTS / SPORTS NEWS ===
+USA- Willow Cricket Xtra
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/16960
+
+USA- Willow Cricket
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/1114
+
+CA | Fubo Sports 4K
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/20626
+
+USA : FUBO SPORTS NETWORK
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/22060
+
+USA- CBS SPORTS GOLAZO
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/21555
+
+HEVC HD Sky Sports Tennis
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/18404
+
+HEVC FHD Sky Sports Tennis
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/18403
+
+UKSD Sky Sports Tennis
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/18402
+
+UKHD Sky Sports Tennis
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/18401
+
+UK FHD Sky Sports Tennis
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/18400
+
+FHD SKY SPORTS NZ Select
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/18265
+
+FHD SKY SPORTS NZ Premier League
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/18263
+
+UKFHD | Sky Sports News 50FPS FHD
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/15555
+
+UKFHD | Sky Sports Racing 50FPS FHD
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/15554
+
+UKFHD | Sky Sports Mix 50FPS FHD
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/15553
+
+UKFHD | Sky Sports + 50FPS FHD
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/15552
+
+UKFHD | Sky Sports Action / NFL 50FPS FHD
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/15551
+
+UKFHD | Sky Sports F1  50FPS FHD
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/15550
+
+UKFHD | Sky Sports Cricket 50FPS FHD
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/15549
+
+UKFHD | Sky Sports Golf 50FPS
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/15548
+
+UKFHD | Sky Sports Premier Leauge 50FPS
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/15546
+
+USA : Spectrum Sportsnet Dodgers
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/10058
+
+Peacock Live | Sky News
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/14395
+
+Peacock Live | NBC News Now
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/14380
+
+DSTV: ESPN HD
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/13856
+
+DSTV: ESPN2 HD
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/13855
+
+USA: FOX SPORTS DEPORTES
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/13160
+
+HEVC HD SKY SPORTS NEWS
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/13096
+
+UKHD Sky Sports Racing
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/13095
+
+HEVC  FHD TNT SPORTS BOX OFFICE HEVC
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/10079
+
+UKSD : TNT SPORTS BOX OFFICE
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/10078
+
+UKHD : TNT SPORTS BOX OFFICE
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/10077
+
+UKFHD : TNT SPORTS BOX OFFICE
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/10076
+
+CA: Sportsnet West
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/9931
+
+HEVC HD Sky Sports Racing
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5766
+
+HEVC HD Sky Sports Premier League
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5765
+
+HEVC HD Sky Sports Mix
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5763
+
+HEVC HD Sky Sports Golf
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5761
+
+HEVC HD Sky Sports Football
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5760
+
+HEVC HD Sky Sports F1
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5759
+
+HEVC HD Sky Sports Cricket
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5758
+
+HEVC HD Sky Sports Plus
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5757
+
+HEVC HD Sky Sports Action
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5756
+
+HEVC FHD Sky Sports Racing
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5751
+
+HEVC FHD Sky Sports Premier League
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5750
+
+HEVC FHD Sky Sports News
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5749
+
+HEVC FHD Sky Sports Mix
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5748
+
+HEVC FHD Sky Sports Golf
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5746
+
+HEVC FHD Sky Sports Football
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5745
+
+HEVC FHD Sky Sports F1
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5744
+
+HEVC FHD Sky Sports Cricket
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5743
+
+HEVC FHD Sky Sports plus
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5742
+
+HEVC FHD Sky Sports Action
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/5741
+
+AR- Bein Sports: Premium HD1 FULL HD
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/3196
+
+AR- Bein Sports: Premium HD2 FULL HD
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/3197
+
+AR- Bein Sports:HD4
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/3185
+
+=== MOVIES ===
+USA : AMC Thrillers
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/22124
+
+Paramount  | Event 20
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/22118
+
+Paramount  | Event 19
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/22117
+
+Paramount  | Event 18
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/22116
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+USA: AMC+
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/4949
+
+CA: HBO 1
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/2340
+
+CA: HBO 2
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/2339
+
+CA:AMC HD
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/2489
+
+USA -CINEMAX
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/1442
+
+USA FHD: SHOWTIME BET
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/4141
+
+USA MOVIE: STARZ East
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/4142
+
+USA- AMC
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/1491
+
+=== NEWS ===
+UKSD: TVC News
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/19638
+
+US: NewsNation
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/19393
+
+US : CBS NEWS NATIONAL
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/18985
+
+CA: CNN International
+http://trustnoone.blog:8080/fRMpnzwG/gfKyp8qA/18093
+
+Total entries: 72

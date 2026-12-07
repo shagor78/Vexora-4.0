@@ -1,0 +1,212 @@
+name : e24
+https://tvsen3.aynaott.com/JY82LVuW/index.m3u8
+
+name : News24
+https://tvsen3.aynaott.com/vwTFsrz8/index.m3u8
+
+name :Channel I
+https://tvsen3.aynaott.com/qUud8Nxs/index.m3u8
+https://tvsen3.aynaott.com/YtUkTR9c6vsp/index.m3u8
+
+name : Zee TV HD
+https://tvsen3.aynaott.com/kUdWS6pD/index.m3u8
+
+name : sonyten 3
+https://tvsen3.aynaott.com/uzRzzgH2/index.m3u8
+
+name : CNN
+https://tvsen3.aynaott.com/Be5za9vx/index.m3u8
+
+name : NTV
+https://tvsen3.aynaott.com/xV4jEKf3D9zc/index.m3u8
+
+https://tvsen3.aynaott.com/SyQuXz8sC3TB/index.m3u8
+
+name : ATN Bangla
+https://tvsen3.aynaott.com/P3y2URgG7LDe/index.m3u8
+
+name : bangla vision
+https://tvsen3.aynaott.com/tgUzpPc9r6xw/index.m3u8
+
+name : EkusheyTV
+https://tvsen3.aynaott.com/SyQuXz8sC3TB/index.m3u8
+
+name : Akash Bangla
+https://tvsen3.aynaott.com/Wm9Lv2RjZGT6/index.m3u8
+
+name : AlJazeera 
+https://tvsen3.aynaott.com/WVKG4Pkx/index.m3u8
+
+name : Deshtv
+https://tvsen3.aynaott.com/4UzmDxPY/index.m3u8
+
+name : BoishakhiTV
+https://tvsen3.aynaott.com/h3VvnFcC/index.m3u8
+
+name : Channel 24
+https://tvsen3.aynaott.com/jS3GShcy/index.m3u8
+
+name : Asiantv
+https://tvsen3.aynaott.com/FYU6y6MQ/index.m3u8
+
+name :News24
+https://tvsen3.aynaott.com/vwTFsrz8/index.m3u8
+
+name :Atnnews
+https://tvsen3.aynaott.com/Sh4X3dpt/index.m3u8
+
+name :Independent tv
+https://tvsen3.aynaott.com/k7T9S9r7/index.m3u8
+
+
+name :SA Tv
+https://tvsen3.aynaott.com/rWTr6T2Z/index.m3u8
+
+name :BBC News
+https://tvsen3.aynaott.com/J8UG6Q9n/index.m3u8
+
+name :Ekhontv
+https://tvsen3.aynaott.com/FXpaQ9Ck/index.m3u8
+
+name :Eews24 bd
+https://tvsen3.aynaott.com/7WD8LUYn/index.m3u8
+
+name :Bangla tv
+https://tvsen3.aynaott.com/cdV3TgVr/index.m3u8
+
+name :Ekattor tv 
+https://tvsen3.aynaott.com/4CMA85fX/index.m3u8
+
+name :JamunaTv
+https://tvsen3.aynaott.com/hH6FxJn2/index.m3u8
+
+
+name :MohonaTV
+https://tvsen3.aynaott.com/tv7UhG3X/index.m3u8
+
+name :NexusTV
+https://tvsen3.aynaott.com/DTdMMr8x/index.m3u8
+
+name :BijoyTV
+https://tvsen3.aynaott.com/B7TgxFSL/index.m3u8
+
+name :GlobalTvHd
+https://tvsen3.aynaott.com/YbPUGpB5/index.m3u8
+
+name :MyTvHd
+https://tvsen3.aynaott.com/8ebrVk77/index.m3u8
+
+name :AnandaTV
+https://tvsen3.aynaott.com/KA46zYtr/index.m3u8
+
+name :BTV Chattagram
+https://tvsen3.aynaott.com/k62yJJXV/index.m3u8
+
+name :Starjalsha
+https://tvsen3.aynaott.com/B54Pv4YLa/index.m3u8
+
+name :Z Bangla HD
+https://tvsen3.aynaott.com/LVXLSa8u/index.m3u8
+
+name :Colors Bangla
+https://tvsen3.aynaott.com/eZjN2jXQ/index.m3u8
+
+name :Colors HD
+https://tvsen3.aynaott.com/Q4Pz3CJW/index.m3u8
+
+name :9X Jalwa
+https://tvsen3.aynaott.com/Z5zJpGcz/index.m3u8
+
+name :B4U Kadak
+https://tvsen3.aynaott.com/X9E6bxg3/index.m3u8
+
+name :Dhinchaak
+https://tvsen3.aynaott.com/8XHWxuwu/index.m3u8
+
+name :Goldmines Bollywood
+https://tvsen3.aynaott.com/E4GkhJCv/index.m3u8
+
+name :RepublicTV Bharat
+https://tvsen3.aynaott.com/5KrScma9/index.m3u8
+
+name :ShemarooTV
+https://tvsen3.aynaott.com/27jCLCUX/index.m3u8
+
+name :TheQ
+https://tvsen3.aynaott.com/SAuhA3qq/index.m3u8
+
+name :AlJazeera EnglishHD
+https://tvsen3.aynaott.com/wuCNAA2w/index.m3u8
+
+name :DW News
+https://tvsen3.aynaott.com/T892Neny/index.m3u8
+
+name :Bloomberg
+https://tvsen3.aynaott.com/Q9cCm7cb/index.m3u8
+
+name :Star Plus HD
+https://tvsen3.aynaott.com/tuJx392n/index.m3u8
+
+name :Kolkata tv
+https://tvsen3.aynaott.com/eLYv8rsE/index.m3u8
+
+name :Sony HD
+https://tvsen3.aynaott.com/UmkR527E/index.m3u8
+
+name :MadaniTV
+https://tvsen3.aynaott.com/z24qLsqV/index.m3u8
+
+name :Star Sports 2
+https://tvsen3.aynaott.com/K8zpAR5u/index.m3u8
+
+name :CNBC
+https://tvsen3.aynaott.com/SdPpFj9c/index.m3u8
+
+name :Sony Sports 2
+https://tvsen3.aynaott.com/4hSKcKqs/index.m3u8
+
+name :Star Sports 1
+https://tvsen3.aynaott.com/u8zOJWM9az6J/index.m3u8
+
+name :Star Sports 2
+https://tvsen3.aynaott.com/URy55Qs0D8DG/index.m3u8
+
+name :Asports
+https://tvsen3.aynaott.com/R42epo9H2HjW/index.m3u8
+
+name :Ptv sports
+https://tvsen3.aynaott.com/qMV3c40bL91G/index.m3u8
+
+name :Ge Tv Sports
+https://tvsen3.aynaott.com/qMV3c40bL91G/index.m3u8
+
+name :duronto
+https://tvsen3.aynaott.com/7qzdAm6f89Dj/index.m3u8
+
+name :Taaza TV
+https://tvsen3.aynaott.com/yRMLky2j/index.m3u8
+
+name :Channel 52 USA
+https://tvsen3.aynaott.com/channel52/index.m3u8
+
+name :Maasranga TV
+https://tvsen3.aynaott.com/PFvra8xzy/index.m3u8
+
+name :DeeptoTVHD
+https://tvsen3.aynaott.com/nyGkuJxNL4axyz/index.m3u8
+
+name :somoy tv
+https://tvsen3.aynaott.com/ada5N5zpzxy/index.m3u8
+
+name :channel9
+https://tvsen3.aynaott.com/s4HH773apro/index.m3u8
+
+name :kids tv
+https://tvsen3.aynaott.com/kidstv/index.m3u8
+
+name :T sports hd
+https://tvsen3.aynaott.com/bdYNMn5kZz/index.m3u8
+
+
+
+
